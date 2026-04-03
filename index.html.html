@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>The Center of Knowledge | Global News Hub</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f6fc;
+            color: #0a2540;
+            scroll-behavior: smooth;
+        }
+
+        /* modern gradient background */
+        .bg-pattern {
+            background: radial-gradient(circle at 10% 20%, rgba(2, 88, 156, 0.03) 0%, rgba(0, 45, 80, 0.02) 100%);
+        }
+
+        /* container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        /* header */
+        .site-header {
+            background: #ffffffdd;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 18px 0;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .logo-icon {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f2b3d, #1b4f7a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-text {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            font-weight: 500;
+            color: #1e4663;
+        }
+
+        .logo-highlight {
+            font-weight: 800;
+            background: linear-gradient(145deg, #0057a3, #00a1ab);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .tagline {
+            font-size: 0.75rem;
+            color: #5e7e9e;
+            margin-left: 12px;
+            border-left: 2px solid #cbdde9;
+            padding-left: 12px;
+        }
+
+        /* main grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 40px;
+            margin: 40px 0 60px;
+        }
+
+        /* feed section (twitter-like cards) */
+        .feed-section h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 28px;
+            margin-bottom: 28px;
+            padding: 22px 26px;
+            box-shadow: 0 10px 25px -8px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid #eef2f8;
+        }
+
+        .news-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -12px rgba(0, 47, 85, 0.12);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .author-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(145deg, #1f6392, #0d3b58);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .author-name {
+            font-weight: 700;
+            color: #0f2b3d;
+        }
+
+        .timestamp {
+            font-size: 0.75rem;
+            color: #7892ab;
+        }
+
+        .news-title {
+            font-size: 1.55rem;
+            font-weight: 700;
+            margin: 12px 0 10px;
+            line-height: 1.3;
+            letter-spacing: -0.3px;
+        }
+
+        .news-content {
+            color: #2c3e4e;
+            line-height: 1.5;
+            margin: 12px 0;
+            font-size: 1rem;
+        }
+
+        .news-image {
+            width: 100%;
+            max-height: 320px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin: 16px 0 12px;
+            background: #eef2f5;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 20px;
+            margin-top: 18px;
+            border-top: 1px solid #eef2f8;
+            padding-top: 14px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            font-size: 0.9rem;
+            color: #5c7f9c;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-btn i {
+            font-size: 1.1rem;
+        }
+
+        .action-btn:hover {
+            color: #0f6b9c;
+        }
+
+        .delete-btn {
+            color: #c00;
+            margin-left: auto;
+        }
+
+        .delete-btn:hover {
+            color: #a00;
+        }
+
+        /* right sidebar */
+        .sidebar {
+            position: sticky;
+            top: 100px;
+            align-self: start;
+        }
+
+        .admin-panel, .info-card {
+            background: white;
+            border-radius: 32px;
+            padding: 24px;
+            margin-bottom: 32px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.04);
+            border: 1px solid #eef2f8;
+        }
+
+        .admin-panel h3 {
+            font-size: 1.5rem;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+        }
+
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 20px;
+            border: 1.5px solid #e2e9f0;
+            font-family: 'Inter', monospace;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .input-group input:focus, .input-group textarea:focus {
+            outline: none;
+            border-color: #1f7bae;
+            box-shadow: 0 0 0 3px rgba(31,123,174,0.1);
+        }
+
+        .btn-primary {
+            background: #0f2b3d;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            background: #1a4b6e;
+            transform: scale(0.98);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #0f2b3d;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .logout-btn {
+            background: #eceff5;
+            color: #2c3e4e;
+            margin-top: 18px;
+            width: 100%;
+        }
+
+        .info-card {
+            background: linear-gradient(125deg, #eef5fc, #ffffff);
+        }
+
+        /* floating action button */
+        .floating-login {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #0f2b3d;
+            width: 58px;
+            height: 58px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.7rem;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.2);
+            transition: all 0.2s;
+            z-index: 200;
+            border: none;
+        }
+
+        .floating-login:hover {
+            background: #1f6392;
+            transform: scale(1.05);
+        }
+
+        /* modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(6px);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-card {
+            background: white;
+            max-width: 420px;
+            width: 90%;
+            border-radius: 48px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .modal-card h2 {
+            margin-bottom: 24px;
+        }
+
+        .close-modal {
+            margin-top: 20px;
+            background: #eef2f8;
+        }
+
+        /* empty state */
+        .empty-feed {
+            text-align: center;
+            padding: 60px 20px;
+            background: #ffffffc9;
+            border-radius: 48px;
+        }
+
+        @media (max-width: 880px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                position: static;
+            }
+            .floating-login {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-pattern">
+    <div class="site-header">
+        <div class="container header-inner">
+            <div class="logo-area">
+                <span class="logo-icon">TCK</span>
+                <span class="logo-text">—<span class="logo-highlight">THECENTEROF</span>—</span>
+                <span class="logo-text" style="font-weight:800;">KNOWLEDGE</span>
+                <span class="tagline"><i class="fas fa-globe"></i> borderless wisdom</span>
+            </div>
+            <div>
+                <i class="fas fa-newspaper" style="color:#1f6392;"></i> <span style="font-weight:500;">truth • depth • insight</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container main-grid">
+        <!-- FEED SECTION (twitter-like posts) -->
+        <div class="feed-section">
+            <h2><i class="fas fa-bolt" style="color:#ff7a3c;"></i> Latest from The Center</h2>
+            <div id="postsFeed" class="posts-container">
+                <!-- dynamic posts injected -->
+                <div class="empty-feed"><i class="fas fa-spinner fa-pulse"></i> Loading knowledge...</div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDEBAR -->
+        <div class="sidebar">
+            <!-- Admin Panel (visible only when logged in) -->
+            <div id="adminMakerPanel" style="display: none;" class="admin-panel">
+                <h3><i class="fas fa-feather-alt"></i> Maker Panel</h3>
+                <form id="createPostForm">
+                    <div class="input-group">
+                        <label><i class="fas fa-heading"></i> Title (any language)</label>
+                        <input type="text" id="postTitle" placeholder="例如: عالمی خبریں / 全球新闻" required>
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fas fa-paragraph"></i> Content (multilingual)</label>
+                        <textarea id="postContent" rows="4" placeholder="Write your news in any language..."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fas fa-image"></i> Image URL (optional)</label>
+                        <input type="text" id="postImage" placeholder="https://example.com/photo.jpg">
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fas fa-pen-fancy"></i> Publish Post</button>
+                </form>
+                <button id="logoutSideBtn" class="btn-outline logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+
+            <div class="info-card">
+                <i class="fas fa-brain" style="font-size: 1.8rem; color:#0f2b3d;"></i>
+                <h3 style="margin: 12px 0 8px;">100% Truth Archive</h3>
+                <p>Global voices, multilingual stories. Every post represents authentic knowledge from our editorial desk. Join the movement.</p>
+                <hr style="margin: 16px 0; border-color:#e2e9f0;">
+                <p style="font-size:0.8rem"><i class="fas fa-language"></i> All languages accepted — Arabic, Chinese, Hindi, French, Urdu, etc.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING BUTTON for admin access -->
+    <button id="floatingAdminBtn" class="floating-login" title="Admin Access">
+        <i class="fas fa-lock"></i>
+    </button>
+
+    <!-- LOGIN MODAL -->
+    <div id="loginModal" class="modal">
+        <div class="modal-card">
+            <i class="fas fa-user-shield" style="font-size: 2.5rem; color:#0f2b3d;"></i>
+            <h2>Administrator Access</h2>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="loginEmail" placeholder="thecenterofknowledge10@gmail.com">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="••••••">
+            </div>
+            <button id="submitLoginBtn" class="btn-primary">Unlock Maker Panel</button>
+            <button id="closeModalBtn" class="btn-outline close-modal">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        // ---------- CONSTANTS & STORAGE ----------
+        const STORAGE_KEY = 'centerofknowledge_posts';
+        const ADMIN_SESSION_KEY = 'centerofknowledge_admin';
+        const VALID_EMAIL = 'thecenterofknowledge10@gmail.com';
+        const VALID_PASSWORD = 'saimali123';
+
+        // Global posts array
+        let posts = [];
+
+        // Helper: save posts to localStorage
+        function savePostsToLocal() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+        }
+
+        // Load posts from localStorage or seed default multilingual posts
+        function loadPostsFromStorage() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+                posts = JSON.parse(stored);
+            } else {
+                // Seed initial multilingual news posts (twitter-like)
+                posts = [
+                    {
+                        id: Date.now() + 101,
+                        title: "📚 'The Center of Knowledge' launches global platform",
+                        content: "We are proud to announce a new era of borderless journalism. Knowledge unites all languages and cultures. This platform will serve truth and transparency.",
+                        imageUrl: "https://picsum.photos/id/20/800/450",
+                        date: new Date(Date.now() - 86400000 * 2).toISOString(),
+                        author: "TCK Editor"
+                    },
+                    {
+                        id: Date.now() + 102,
+                        title: "🌍 الأخبار العالمية: مؤتمر السلام في الشرق الأوسط",
+                        content: "انعقد مؤتمر السلام بمشاركة 15 دولة. تم مناقشة سبل التعاون المشترك وتبادل المعرفة. هذا الخبر متاح بلغات متعددة.",
+                        imageUrl: "https://picsum.photos/id/33/800/450",
+                        date: new Date(Date.now() - 172800000).toISOString(),
+                        author: "TCK Editor"
+                    },
+                    {
+                        id: Date.now() + 103,
+                        title: "🇨🇳 中国人工智能峰会2026：创新与伦理并重",
+                        content: "来自全球的AI专家汇聚北京，讨论人工智能的未来发展与伦理框架。知识的中心永远向真理敞开大门。",
+                        imageUrl: "https://picsum.photos/id/26/800/450",
+                        date: new Date(Date.now() - 259200000).toISOString(),
+                        author: "TCK Editor"
+                    },
+                    {
+                        id: Date.now() + 104,
+                        title: "🇫🇷 La révolution de l'éducation mondiale",
+                        content: "L'éducation ouverte transforme l'accès au savoir. The Center of Knowledge met en avant des contenus multilingues pour tous.",
+                        imageUrl: "https://picsum.photos/id/1/800/450",
+                        date: new Date(Date.now() - 345600000).toISOString(),
+                        author: "TCK Editor"
+                    }
+                ];
+                savePostsToLocal();
+            }
+            renderFeed();
+        }
+
+        // Check admin session
+        function isAdminLoggedIn() {
+            return sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+        }
+
+        // Set admin session
+        function setAdminSession(value) {
+            if (value) {
+                sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+            } else {
+                sessionStorage.removeItem(ADMIN_SESSION_KEY);
+            }
+            updateAdminUI();
+        }
+
+        // update UI based on admin login (show maker panel, delete buttons)
+        function updateAdminUI() {
+            const adminPanel = document.getElementById('adminMakerPanel');
+            const loggedIn = isAdminLoggedIn();
+            if (adminPanel) {
+                adminPanel.style.display = loggedIn ? 'block' : 'none';
+            }
+            // re-render feed to show/hide delete buttons
+            renderFeed();
+        }
+
+        // Render posts (twitter-like feed)
+        function renderFeed() {
+            const feedContainer = document.getElementById('postsFeed');
+            if (!feedContainer) return;
+            if (!posts.length) {
+                feedContainer.innerHTML = `<div class="empty-feed"><i class="fas fa-newspaper"></i> No posts yet. Admin login to share knowledge.</div>`;
+                return;
+            }
+            const adminMode = isAdminLoggedIn();
+            const sortedPosts = [...posts].sort((a,b) => new Date(b.date) - new Date(a.date));
+            feedContainer.innerHTML = sortedPosts.map(post => {
+                const formattedDate = new Date(post.date).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+                const imageHtml = post.imageUrl && post.imageUrl.trim() !== '' 
+                    ? `<img class="news-image" src="${post.imageUrl}" alt="news visual" onerror="this.style.display='none'">` 
+                    : '';
+                return `
+                    <div class="news-card" data-post-id="${post.id}">
+                        <div class="card-header">
+                            <div class="author-badge">
+                                <div class="avatar"><i class="fas fa-microphone-alt"></i></div>
+                                <div>
+                                    <div class="author-name">${escapeHtml(post.author || 'TCK Bureau')}</div>
+                                    <div class="timestamp"><i class="far fa-clock"></i> ${formattedDate}</div>
+                                </div>
+                            </div>
+                            ${adminMode ? `<button class="action-btn delete-btn" data-id="${post.id}"><i class="fas fa-trash-alt"></i> Delete</button>` : ''}
+                        </div>
+                        <div class="news-title">${escapeHtml(post.title)}</div>
+                        <div class="news-content">${escapeHtml(post.content).replace(/\n/g, '<br>')}</div>
+                        ${imageHtml}
+                        <div class="card-actions">
+                            <button class="action-btn"><i class="far fa-heart"></i> Support</button>
+                            <button class="action-btn"><i class="far fa-comment"></i> Reflect</button>
+                            <button class="action-btn"><i class="fas fa-share-alt"></i> Share</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // attach delete events if admin mode
+            if (adminMode) {
+                document.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const postId = Number(btn.getAttribute('data-id'));
+                        if (confirm('Permanently delete this post? All languages content will be removed.')) {
+                            posts = posts.filter(p => p.id !== postId);
+                            savePostsToLocal();
+                            renderFeed();
+                        }
+                    });
+                });
+            }
+        }
+
+        // simple escape
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+                return c;
+            });
+        }
+
+        // create new post (admin only)
+        function createPost(title, content, imageUrl) {
+            if (!title.trim() || !content.trim()) {
+                alert('❌ Title and content are required (any language allowed).');
+                return false;
+            }
+            const newPost = {
+                id: Date.now(),
+                title: title.trim(),
+                content: content.trim(),
+                imageUrl: imageUrl ? imageUrl.trim() : '',
+                date: new Date().toISOString(),
+                author: 'TCK Editor'
+            };
+            posts.unshift(newPost);
+            savePostsToLocal();
+            renderFeed();
+            return true;
+        }
+
+        // admin login logic
+        function attemptLogin(email, password) {
+            if (email.trim().toLowerCase() === VALID_EMAIL.toLowerCase() && password === VALID_PASSWORD) {
+                setAdminSession(true);
+                return true;
+            } else {
+                alert('⛔ Access denied. Only authorized administrator can access the maker panel.');
+                return false;
+            }
+        }
+
+        function logoutAdmin() {
+            setAdminSession(false);
+            // reset any UI
+            renderFeed();
+        }
+
+        // event listeners & modal handling
+        const modal = document.getElementById('loginModal');
+        const floatingBtn = document.getElementById('floatingAdminBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const submitLogin = document.getElementById('submitLoginBtn');
+
+        function openLoginModal() {
+            if (isAdminLoggedIn()) {
+                // if already logged in, ask for logout? better: confirm logout
+                if (confirm('You are already logged in as Admin. Do you want to logout?')) {
+                    logoutAdmin();
+                }
+            } else {
+                modal.style.display = 'flex';
+                document.getElementById('loginEmail').value = '';
+                document.getElementById('loginPassword').value = '';
+            }
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        floatingBtn.addEventListener('click', openLoginModal);
+        if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+        if (submitLogin) {
+            submitLogin.addEventListener('click', () => {
+                const email = document.getElementById('loginEmail').value;
+                const pwd = document.getElementById('loginPassword').value;
+                const success = attemptLogin(email, pwd);
+                if (success) {
+                    closeModal();
+                    // scroll to maker panel gently
+                    const panel = document.getElementById('adminMakerPanel');
+                    if (panel && isAdminLoggedIn()) {
+                        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        }
+
+        // create post form submit
+        const createForm = document.getElementById('createPostForm');
+        if (createForm) {
+            createForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!isAdminLoggedIn()) {
+                    alert('Please login as admin first (maker panel access required)');
+                    openLoginModal();
+                    return;
+                }
+                const title = document.getElementById('postTitle').value;
+                const content = document.getElementById('postContent').value;
+                const imageUrl = document.getElementById('postImage').value;
+                if (createPost(title, content, imageUrl)) {
+                    createForm.reset();
+                    // show success
+                    const successMsg = document.createElement('div');
+                    successMsg.style.background = '#e0f2e9';
+                    successMsg.style.padding = '8px';
+                    successMsg.style.borderRadius = '40px';
+                    successMsg.style.marginTop = '12px';
+                    successMsg.innerHTML = '✅ Post published! Visible to all users.';
+                    createForm.appendChild(successMsg);
+                    setTimeout(() => successMsg.remove(), 2000);
+                }
+            });
+        }
+
+        // logout side button
+        const logoutSide = document.getElementById('logoutSideBtn');
+        if (logoutSide) {
+            logoutSide.addEventListener('click', () => {
+                logoutAdmin();
+            });
+        }
+
+        // close modal on outside click
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // initial load: check session, load posts, update UI
+        function init() {
+            loadPostsFromStorage();
+            updateAdminUI();
+            // additional check: if admin logged in, show panel
+            if (isAdminLoggedIn()) {
+                // panel shown already by updateAdminUI
+            }
+        }
+
+        init();
+
+        // live preview of floating button icon: change on login status? nice extra
+        function updateFloatingIcon() {
+            if (floatingBtn) {
+                if (isAdminLoggedIn()) {
+                    floatingBtn.innerHTML = '<i class="fas fa-user-cog"></i>';
+                    floatingBtn.title = 'Admin Mode - Click to logout';
+                } else {
+                    floatingBtn.innerHTML = '<i class="fas fa-lock"></i>';
+                    floatingBtn.title = 'Admin Access (Maker Panel)';
+                }
+            }
+        }
+        // override updateAdminUI to also change floating icon
+        const originalUpdate = updateAdminUI;
+        window.updateAdminUI = function() {
+            originalUpdate();
+            updateFloatingIcon();
+        };
+        updateAdminUI = window.updateAdminUI;
+        updateAdminUI();
+
+        // also re-trigger floating icon after login/logout
+        const originalSetSession = setAdminSession;
+        window.setAdminSession = function(val) {
+            originalSetSession(val);
+            updateFloatingIcon();
+        };
+        setAdminSession = window.setAdminSession;
+
+        // sync logout from other methods
+        const originalLogout = logoutAdmin;
+        window.logoutAdmin = function() {
+            originalLogout();
+            updateFloatingIcon();
+        };
+        logoutAdmin = window.logoutAdmin;
+
+        // fix for first load
+        setTimeout(() => updateFloatingIcon(), 10);
+    </script>
+</body>
+</html>
